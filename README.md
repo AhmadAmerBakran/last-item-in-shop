@@ -30,6 +30,8 @@ Without a stock condition, we expect two purchases and stock -1. With `AND stock
 
 There is deliberately no nonnegative stock CHECK constraint in this experiment, so we can reproduce the problem. A real shop should also enforce that rule in the database. The demo only handles one product and two customers. It resets the dedicated database on each run. Do not run tests while using the demo.
 
+The recorded test run is in [results.md](results.md).
+
 ## Reading
 
 - [PostgreSQL 16: Transaction isolation](https://www.postgresql.org/docs/16/transaction-iso.html)
