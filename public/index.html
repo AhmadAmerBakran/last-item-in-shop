@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last item in the shop</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<h1>The last item in the shop</h1>
+<p>Two customers try to buy one game console. Compare two transactions at READ COMMITTED.</p>
+<div class="controls">
+<label>Update <select id="mode"><option value="unsafe">Without stock condition</option><option value="conditional">With stock condition</option></select></label>
+<button id="manual">Step by step</button>
+<button id="auto">Run all</button>
+<button id="next" disabled>Next step</button>
+</div>
+<p id="status" role="status">Ready</p>
+<section class="sessions">
+<article><h2>Customer A</h2><p id="a">Ready</p></article>
+<article><h2>Customer B</h2><p id="b">Ready</p></article>
+</section>
+<section>
+<h2>Committed result</h2>
+<p id="result">No completed experiment yet.</p>
+</section>
+<section>
+<h2>HTTP requests</h2>
+<pre id="http"></pre>
+</section>
+<section>
+<h2>Database log</h2>
+<p>SQL, parameters and results returned by PostgreSQL. The observer checks which session blocks B.</p>
+<pre id="sql" aria-live="off"></pre>
+</section>
+</main>
+</body>
+</html>
