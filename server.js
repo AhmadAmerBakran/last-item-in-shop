@@ -13,7 +13,8 @@ app.post('/api/start', (req, res) => {
     if (!['unsafe', 'conditional'].includes(mode)) return res.status(400).json({ error: 'Unknown mode' });
     run = { mode, status: 'running', phase: 0, message: 'Connecting to PostgreSQL', events: [], waiting: false };
     const current = run;
-    const stage = async (phase, message) => {
+    const stage = async (phase, message, snapshot) => {
+        current.snapshot = snapshot;
         current.phase = phase;
         current.message = message;
         if (manual) {

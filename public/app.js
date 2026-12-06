@@ -40,11 +40,11 @@ async function refresh() {
             el(customer.toLowerCase()).textContent = (pid ? 'PID ' + pid + ' | ' : '')
                 + (last ? (last.type === 'query' ? last.sql : last.type === 'result' ? last.command + ' (' + last.rowCount + ' rows)' : last.message) : 'Ready');
         }
-        if (run.phase === 3 && run.waiting) el('b').textContent += ' | Waiting for A';
+        if (run.phase === 3 && run.status === 'running') el('b').textContent += ' | Waiting for A';
         el('result').textContent = run.result
             ? 'Stock: ' + run.result.stock + ' | Purchases: ' + run.result.purchases.length
               + ' (' + run.result.purchases.join(', ') + ') | Rows updated by B: ' + run.result.updatedB
-            : 'No completed experiment yet.';
+            : run.snapshot ? 'Stock: ' + run.snapshot.stock + ' | Purchases: ' + run.snapshot.purchases : 'No experiment result yet.';
         el('sql').textContent = run.events.map(event => {
             const { time, session, type, ...data } = event;
             return time.slice(11, 23) + ' [' + session + '] ' + type + '\n' + JSON.stringify(data, null, 2);
